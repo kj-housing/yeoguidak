@@ -264,29 +264,64 @@
     font-family: inherit; font-size: 15px;
   }
   textarea { min-height: 82px; resize: vertical; }
-  .summary-box {
-    padding: 12px 13px; border-radius: 12px;
-    background: var(--surface-2); border: 1px dashed var(--pine-2);
-    font-size: 13px; line-height: 1.55; white-space: pre-wrap;
+  /* Photo attachment box */
+  .photo-field { margin: 4px 0 14px; }
+  .photo-label {
+    display: block; font-size: 14px; font-weight: 800; color: var(--ink);
+    margin: 0 0 8px; letter-spacing: -0.02em;
+  }
+  .photo-label .small-paren { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  .photo-box {
+    background: #efece6; border: 1.5px dashed var(--line);
+    border-radius: 14px; padding: 14px;
+  }
+  .photo-btn {
+    display: flex; align-items: center; gap: 9px;
+    width: 100%; min-height: 48px; padding: 0 14px;
+    background: #fff; border: 1.5px solid var(--pine); border-radius: 12px;
+    color: var(--pine); font-family: inherit; font-size: 15px; font-weight: 800;
+    letter-spacing: -0.02em; cursor: pointer; text-align: left;
+  }
+  .photo-btn svg { flex-shrink: 0; }
+  .photo-btn:active { background: var(--pine-soft); }
+  .photo-thumbs { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .photo-thumbs.show { display: grid; }
+  .thumb {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line); background: #fff;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb button {
+    position: absolute; top: 4px; right: 4px; width: 24px; height: 24px;
+    border-radius: 50%; border: none; background: rgba(23, 35, 30, 0.78); color: #fff;
+    font-size: 15px; line-height: 1; padding: 0; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .photo-help {
+    margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--muted);
+    line-height: 1.45; word-break: keep-all;
+  }
+  .btn-sms {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    width: 100%; min-height: 54px; padding: 0 14px; border: none; border-radius: 14px;
+    background: var(--brick); color: #fff; font-family: inherit;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(200, 90, 50, 0.28);
     margin-bottom: 10px;
   }
-  .btn-copy {
-    width: 100%; min-height: 48px; border: 1.5px solid var(--pine);
-    border-radius: 13px; background: var(--surface); color: var(--pine);
-    font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
-    margin-bottom: 9px;
-  }
+  .btn-sms:active { background: var(--brick-dark); }
   .btn-kakao {
     display: flex; align-items: center; justify-content: center; gap: 7px;
     width: 100%; min-height: 54px; border-radius: 14px;
     background: var(--kakao); border: 1.5px solid #e5ce00; color: var(--kakao-ink);
-    font-family: inherit; font-size: 15.5px; font-weight: 800;
+    font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
     text-decoration: none;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
   }
   .copy-toast {
     display: none; margin: 0 0 9px; padding: 10px 12px; border-radius: 11px;
     background: #e3f3ec; color: #1b6b4b; font-size: 13px; font-weight: 700; text-align: center;
+    line-height: 1.45;
   }
   .copy-toast.show { display: block; }
 
@@ -360,8 +395,12 @@
   </section>
 
   <section class="card">
-    <h2 class="card-title">3. 간단 내용 적고 오픈채팅으로 바로 보내기</h2>
-    <p class="card-sub">아래 버튼을 눌러 내용을 복사한 뒤, 오픈채팅방에 붙여넣고 사진까지 함께 보내 주세요!</p>
+    <h2 class="card-title">3. 간단 내용 적고 바로 신청하기</h2>
+    <p class="card-sub">지역과 공종을 고르고 간단한 내용을 적어 주시면, 문자나 오픈채팅으로 바로 답변드려요.</p>
+    <div class="field">
+      <label for="inName">이름 / 호칭 (선택)</label>
+      <input type="text" id="inName" placeholder="예: 박종선 / 종선님" autocomplete="name" />
+    </div>
     <div class="field">
       <label for="inTiming">희망 시기</label>
       <select id="inTiming">
@@ -374,13 +413,24 @@
     <div class="field">
       <label for="inMemo">증상 · 위치 메모</label>
       <p class="memo-guide">
-        공사 부분의 <strong>실측 길이</strong><span class="small-paren">(정확하지 않아도 괜찮아요)</span>와 시공할 곳의 <strong>사진·이미지</strong>를 오픈채팅에 함께 보내 주시면, 더 빠른 일정 확인과 견적·업체 선정 매칭이 이루어집니다.
+        공사 부분의 <strong>실측 길이</strong><span class="small-paren">(정확하지 않아도 괜찮아요)</span>와 시공할 곳의 <strong>사진·이미지</strong>를 함께 보내 주시면, 더 빠른 일정 확인과 견적·업체 선정 매칭이 이루어집니다.
       </p>
       <textarea id="inMemo" placeholder="예: 작은방 외벽(가로 약 2.4m × 높이 2.3m) 결로·곰팡이, 현관 중문 3연동 설치 등"></textarea>
     </div>
-    <div class="summary-box" id="summaryBox"></div>
-    <button class="btn-copy" id="btnCopy" type="button">문의 내용 복사하기</button>
-    <div class="copy-toast" id="copyToast">복사 완료! 아래 노란 버튼 눌러 오픈채팅에 붙여넣고 사진도 함께 보내 주세요.</div>
+    <div class="photo-field">
+      <label class="photo-label" for="inPhotos">현장 사진 · 참고 이미지 첨부 <span class="small-paren">(선택 · 최대 3장)</span></label>
+      <div class="photo-box">
+        <button class="photo-btn" id="btnPhoto" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.2"/></svg>
+          사진 찍기 / 앨범에서 고르기
+        </button>
+        <input type="file" id="inPhotos" accept="image/*" multiple hidden />
+        <div class="photo-thumbs" id="photoThumbs"></div>
+        <p class="photo-help">사진 미리보기 후, 문자창이 열리면 ➕ 버튼으로 함께 첨부하거나 오픈채팅으로 보내 주세요.</p>
+      </div>
+    </div>
+    <button class="btn-sms" id="btnSms" type="button">여긔딱 무료출장·견적 신청하기</button>
+    <div class="copy-toast" id="copyToast">문자 앱을 열었어요! 내용 확인 후 전송 버튼을 눌러 주세요.</div>
     <a class="btn-kakao" href="https://open.kakao.com/o/si80RQ3i" target="_blank" rel="noopener">
       여긔딱반장 오픈채팅 1:1 실시간 상담됩니다.
     </a>
@@ -464,18 +514,97 @@
   const estLabel = document.getElementById("estLabel");
   const estValue = document.getElementById("estValue");
   const inTiming = document.getElementById("inTiming");
+  const inName = document.getElementById("inName");
   const inMemo = document.getElementById("inMemo");
-  const summaryBox = document.getElementById("summaryBox");
+  const inPhotos = document.getElementById("inPhotos");
+  const photoThumbs = document.getElementById("photoThumbs");
+  const btnPhoto = document.getElementById("btnPhoto");
+  const btnSms = document.getElementById("btnSms");
+  const copyToast = document.getElementById("copyToast");
 
-  function updateSummary() {
+  const SMS_NUMBER = "01087538285";
+  const MAX_PHOTOS = 3;
+  let photoUrls = [];
+  let toastTimer = null;
+
+  function showToast(msg, ms) {
+    copyToast.textContent = msg;
+    copyToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => copyToast.classList.remove("show"), ms || 4500);
+  }
+
+  function buildInquiryText() {
+    const name = inName.value.trim() || "(미입력)";
     const memo = inMemo.value.trim() || "(실측 길이·증상 자유 입력)";
-    summaryBox.textContent =
-      `[여긔딱 무료 견적 문의]\n` +
+    let txt =
+      `[여긔딱 무료출장·견적 신청]\n` +
       `· 지역: ${selectedDist}\n` +
       `· 공종: ${selectedCat.name}\n` +
       `· 시기: ${inTiming.value}\n` +
+      `· 성함: ${name}\n` +
       `· 내용: ${memo}`;
+    if (photoUrls.length > 0) {
+      txt += `\n· 현장 사진: ${photoUrls.length}장 선택함 (문자창에서 첨부)`;
+    }
+    return txt;
   }
+
+  function renderPhotoThumbs() {
+    photoThumbs.innerHTML = "";
+    photoThumbs.classList.toggle("show", photoUrls.length > 0);
+    photoUrls.forEach((url, idx) => {
+      const d = document.createElement("div");
+      d.className = "thumb";
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = `첨부 사진 ${idx + 1}`;
+      const x = document.createElement("button");
+      x.type = "button";
+      x.setAttribute("aria-label", `사진 ${idx + 1} 삭제`);
+      x.textContent = "×";
+      x.addEventListener("click", () => {
+        URL.revokeObjectURL(url);
+        photoUrls.splice(idx, 1);
+        renderPhotoThumbs();
+      });
+      d.appendChild(img);
+      d.appendChild(x);
+      photoThumbs.appendChild(d);
+    });
+  }
+
+  btnPhoto.addEventListener("click", () => inPhotos.click());
+  inPhotos.addEventListener("change", () => {
+    const files = Array.from(inPhotos.files || []).filter(f => f.type.startsWith("image/"));
+    inPhotos.value = "";
+    const room = MAX_PHOTOS - photoUrls.length;
+    files.slice(0, Math.max(room, 0)).forEach(f => photoUrls.push(URL.createObjectURL(f)));
+    renderPhotoThumbs();
+    if (files.length > room) {
+      showToast(`사진은 최대 ${MAX_PHOTOS}장까지 첨부할 수 있어요.`, 3500);
+    }
+  });
+
+  btnSms.addEventListener("click", async () => {
+    const txt = buildInquiryText();
+    try {
+      await navigator.clipboard.writeText(txt);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      document.body.removeChild(ta);
+    }
+    const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? "&body=" : "?body=";
+    showToast("문자 앱을 열었어요! 내용 확인 후 전송 버튼을 눌러 주세요.", 6000);
+    window.location.href = `sms:${SMS_NUMBER}${sep}${encodeURIComponent(txt)}`;
+  });
 
   function renderDistricts() {
     districtRow.innerHTML = "";
@@ -487,7 +616,6 @@
       b.addEventListener("click", () => {
         selectedDist = d;
         renderDistricts();
-        updateSummary();
       });
       districtRow.appendChild(b);
     });
@@ -528,7 +656,6 @@
       b.addEventListener("click", () => {
         selectedCat = c;
         renderCats();
-        updateSummary();
       });
       catGrid.appendChild(b);
     });
@@ -536,26 +663,8 @@
     estValue.textContent = selectedCat.range;
   }
 
-  inTiming.addEventListener("change", updateSummary);
-  inMemo.addEventListener("input", updateSummary);
-
-  document.getElementById("btnCopy").addEventListener("click", async () => {
-    const txt = summaryBox.textContent;
-    try {
-      await navigator.clipboard.writeText(txt);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = txt; document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); document.body.removeChild(ta);
-    }
-    const t = document.getElementById("copyToast");
-    t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 4000);
-  });
-
   renderDistricts();
   renderCats();
-  updateSummary();
 </script>
 </body>
 </html>
