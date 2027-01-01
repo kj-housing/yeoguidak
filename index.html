@@ -196,6 +196,11 @@
     cursor: pointer; transition: 0.15s;
   }
   .dist-chip.selected { background: #16382b; border-color: #16382b; color: #fffdf9; }
+  .dist-chip:disabled,
+  .dist-chip.disabled {
+    background: var(--surface-2); border: 1.5px dashed var(--line);
+    color: var(--muted); opacity: 0.5; cursor: not-allowed;
+  }
 
   /* Categories */
   .grid-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -340,7 +345,7 @@
 
   <section class="card">
     <h2 class="card-title">1. 시공 지역을 골라 주세요</h2>
-    <p class="card-sub">전남·광주 어디든 편하게 선택해 주세요.</p>
+    <p class="card-sub">광주광역시 5개 구만 먼저 운영합니다. (전남 지역 준비 중)</p>
     <div class="district-row" id="districtRow"></div>
   </section>
 
@@ -374,8 +379,8 @@
       <textarea id="inMemo" placeholder="예: 작은방 외벽(가로 약 2.4m × 높이 2.3m) 결로·곰팡이, 현관 중문 3연동 설치 등"></textarea>
     </div>
     <div class="summary-box" id="summaryBox"></div>
-    <button class="btn-copy" id="btnCopy" type="button">위 문의 내용 한 번에 복사하기</button>
-    <div class="copy-toast" id="copyToast">복사 완료! 아래 노란 버튼 눌러 오픈채팅에 붙여넣고 사진도 보내 주세요.</div>
+    <button class="btn-copy" id="btnCopy" type="button">문의 내용 복사하기</button>
+    <div class="copy-toast" id="copyToast">복사 완료! 아래 노란 버튼 눌러 오픈채팅에 붙여넣고 사진도 함께 보내 주세요.</div>
     <a class="btn-kakao" href="https://open.kakao.com/o/si80RQ3i" target="_blank" rel="noopener">
       여긔딱반장 오픈채팅 1:1 실시간 상담됩니다.
     </a>
@@ -408,7 +413,8 @@
 </div>
 
 <script>
-  const DISTRICTS = ["광주 서구", "광주 북구", "광주 남구", "광주 동구", "광주 광산구", "전남 지역"];
+  const DISTRICTS = ["광주 서구", "광주 북구", "광주 남구", "광주 동구", "광주 광산구"];
+  const COMING_SOON_DISTRICTS = ["전남 지역"];
   const CATS = [
     {
       id: "leak", name: "1. 누수 · 설비공사", sub: "(일상배상책임보험)", range: "30~250만 원",
@@ -483,6 +489,15 @@
         renderDistricts();
         updateSummary();
       });
+      districtRow.appendChild(b);
+    });
+    COMING_SOON_DISTRICTS.forEach(d => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dist-chip disabled";
+      b.disabled = true;
+      b.setAttribute("aria-disabled", "true");
+      b.textContent = `${d} (준비 중)`;
       districtRow.appendChild(b);
     });
   }
