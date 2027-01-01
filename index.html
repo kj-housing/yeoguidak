@@ -257,7 +257,7 @@
     font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.48;
   }
   .memo-guide .small-paren { font-size: 11px; font-weight: 500; color: var(--muted); }
-  input[type="text"], input[type="tel"], select, textarea {
+  input[type="text"], select, textarea {
     width: 100%; min-height: 46px; padding: 10px 12px;
     border-radius: 12px; border: 1.5px solid var(--line);
     background: var(--surface-2); color: var(--ink);
@@ -301,7 +301,7 @@
     margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--muted);
     line-height: 1.45; word-break: keep-all;
   }
-  .btn-submit {
+  .btn-sms {
     display: flex; align-items: center; justify-content: center; text-align: center;
     width: 100%; min-height: 54px; padding: 0 14px; border: none; border-radius: 14px;
     background: var(--brick); color: #fff; font-family: inherit;
@@ -309,8 +309,7 @@
     box-shadow: 0 6px 16px rgba(200, 90, 50, 0.28);
     margin-bottom: 10px;
   }
-  .btn-submit:active { background: var(--brick-dark); }
-  .btn-submit:disabled { opacity: 0.72; cursor: wait; }
+  .btn-sms:active { background: var(--brick-dark); }
   .btn-kakao {
     display: flex; align-items: center; justify-content: center; gap: 7px;
     width: 100%; min-height: 54px; border-radius: 14px;
@@ -325,13 +324,6 @@
     line-height: 1.45;
   }
   .copy-toast.show { display: block; }
-  .success-banner {
-    display: none; margin: 0 0 13px; padding: 13px 14px; border-radius: 13px;
-    background: #e3f3ec; border: 1.5px solid #9fd6bc; color: #165c3f;
-    font-size: 14px; font-weight: 800; line-height: 1.45; text-align: center;
-    word-break: keep-all;
-  }
-  .success-banner.show { display: block; }
 
   /* Diff */
   .diff-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
@@ -402,58 +394,43 @@
     </div>
   </section>
 
-  <section class="card" id="quoteSection">
+  <section class="card">
     <h2 class="card-title">3. 간단 내용 적고 바로 신청하기</h2>
-    <p class="card-sub">지역과 공종을 고르고 간단한 내용을 적어 주시면, 확인 후 빠르게 연락드려요.</p>
-    <div class="success-banner" id="sentBanner" role="status">✅ 무료출장·견적 신청이 접수되었습니다! 확인 후 빠르게 연락드리겠습니다.</div>
-    <form id="quoteForm" action="https://formsubmit.co/openic@naver.com" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="[여긔딱] 새 무료출장·견적 신청" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_next" value="https://kj-housing.github.io/yeoguidak/?sent=1" />
-      <input type="hidden" name="시공지역" id="hDistrict" />
-      <input type="hidden" name="선택공종" id="hCategory" />
-      <input type="hidden" name="참고예산" id="hPrice" />
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-      <div class="field">
-        <label for="inName">이름 / 호칭</label>
-        <input type="text" id="inName" name="이름" placeholder="예: 홍길동 / 봉선동 주민" autocomplete="name" />
+    <p class="card-sub">지역과 공종을 고르고 간단한 내용을 적어 주시면, 문자나 오픈채팅으로 바로 답변드려요.</p>
+    <div class="field">
+      <label for="inName">이름 / 호칭 (선택)</label>
+      <input type="text" id="inName" placeholder="예: 홍길동 / 봉선동 주민" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for="inTiming">희망 시기</label>
+      <select id="inTiming">
+        <option value="이번 주 급해요">이번 주 급해요</option>
+        <option value="2주~1달 안">2주~1달 안</option>
+        <option value="1~2달 안">1~2달 안</option>
+        <option value="예산만 먼저 궁금">예산만 먼저 궁금</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="inMemo">증상 · 위치 메모</label>
+      <p class="memo-guide">
+        공사 부분의 <strong>실측 길이</strong><span class="small-paren">(정확하지 않아도 괜찮아요)</span>와 시공할 곳의 <strong>사진·이미지</strong>를 함께 보내 주시면, 더 빠른 일정 확인과 견적·업체 선정 매칭이 이루어집니다.
+      </p>
+      <textarea id="inMemo" placeholder="예: 작은방 외벽(가로 약 2.4m × 높이 2.3m) 결로·곰팡이, 현관 중문 3연동 설치 등"></textarea>
+    </div>
+    <div class="photo-field">
+      <label class="photo-label" for="inPhotos">현장 사진 · 참고 이미지 첨부 <span class="small-paren">(선택 · 최대 3장)</span></label>
+      <div class="photo-box">
+        <button class="photo-btn" id="btnPhoto" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.2"/></svg>
+          사진 찍기 / 앨범에서 고르기
+        </button>
+        <input type="file" id="inPhotos" accept="image/*" multiple hidden />
+        <div class="photo-thumbs" id="photoThumbs"></div>
+        <p class="photo-help">사진 미리보기 후, 문자창이 열리면 ➕ 버튼으로 함께 첨부하거나 오픈채팅으로 보내 주세요.</p>
       </div>
-      <div class="field">
-        <label for="inPhone">연락처 (휴대폰)</label>
-        <input type="tel" id="inPhone" name="연락처" placeholder="예: 010-1234-5678" autocomplete="tel" inputmode="tel" required />
-      </div>
-      <div class="field">
-        <label for="inTiming">희망 시기</label>
-        <select id="inTiming" name="희망시기">
-          <option value="이번 주 급해요">이번 주 급해요</option>
-          <option value="2주~1달 안">2주~1달 안</option>
-          <option value="1~2달 안">1~2달 안</option>
-          <option value="예산만 먼저 궁금">예산만 먼저 궁금</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="inMemo">증상 · 위치 메모</label>
-        <p class="memo-guide">
-          공사 부분의 <strong>실측 길이</strong><span class="small-paren">(정확하지 않아도 괜찮아요)</span>와 시공할 곳의 <strong>사진·이미지</strong>를 함께 보내 주시면, 더 빠른 일정 확인과 견적·업체 선정 매칭이 이루어집니다.
-        </p>
-        <textarea id="inMemo" name="증상_위치메모" placeholder="예: 작은방 외벽(가로 약 2.4m × 높이 2.3m) 결로·곰팡이, 현관 중문 3연동 설치 등"></textarea>
-      </div>
-      <div class="photo-field">
-        <label class="photo-label" for="inPhotos">현장 사진 · 참고 이미지 첨부 <span class="small-paren">(선택 · 최대 3장)</span></label>
-        <div class="photo-box">
-          <button class="photo-btn" id="btnPhoto" type="button">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.2"/></svg>
-            사진 찍기 / 앨범에서 고르기
-          </button>
-          <input type="file" id="inPhotos" name="attachment" accept="image/*" multiple hidden />
-          <div class="photo-thumbs" id="photoThumbs"></div>
-          <p class="photo-help">사진은 신청 내용과 함께 담당자 메일로 바로 전송됩니다. (최대 3장)</p>
-        </div>
-      </div>
-      <button class="btn-submit" id="btnSubmit" type="submit">여긔딱 무료출장·견적 신청하기</button>
-      <div class="copy-toast" id="toast" role="status"></div>
-    </form>
+    </div>
+    <button class="btn-sms" id="btnSms" type="button">여긔딱 무료출장·견적 신청하기</button>
+    <div class="copy-toast" id="copyToast">문자 앱을 열었어요! 내용 확인 후 전송 버튼을 눌러 주세요.</div>
     <a class="btn-kakao" href="https://open.kakao.com/o/si80RQ3i" target="_blank" rel="noopener">
       여긔딱반장 오픈채팅 1:1 실시간 상담됩니다.
     </a>
@@ -538,63 +515,57 @@
   const estValue = document.getElementById("estValue");
   const inTiming = document.getElementById("inTiming");
   const inName = document.getElementById("inName");
-  const inPhone = document.getElementById("inPhone");
   const inMemo = document.getElementById("inMemo");
   const inPhotos = document.getElementById("inPhotos");
   const photoThumbs = document.getElementById("photoThumbs");
   const btnPhoto = document.getElementById("btnPhoto");
-  const quoteForm = document.getElementById("quoteForm");
-  const btnSubmit = document.getElementById("btnSubmit");
-  const hDistrict = document.getElementById("hDistrict");
-  const hCategory = document.getElementById("hCategory");
-  const hPrice = document.getElementById("hPrice");
-  const toast = document.getElementById("toast");
-  const sentBanner = document.getElementById("sentBanner");
+  const btnSms = document.getElementById("btnSms");
+  const copyToast = document.getElementById("copyToast");
 
+  const SMS_NUMBER = "01087538285";
   const MAX_PHOTOS = 3;
-  let photoFiles = [];
   let photoUrls = [];
   let toastTimer = null;
 
-  if (new URLSearchParams(window.location.search).get("sent") === "1") {
-    sentBanner.classList.add("show");
-  }
-
   function showToast(msg, ms) {
-    toast.textContent = msg;
-    toast.classList.add("show");
+    copyToast.textContent = msg;
+    copyToast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), ms || 4500);
+    toastTimer = setTimeout(() => copyToast.classList.remove("show"), ms || 4500);
   }
 
-  function syncPhotoInput() {
-    try {
-      const dt = new DataTransfer();
-      photoFiles.forEach(f => dt.items.add(f));
-      inPhotos.files = dt.files;
-    } catch (err) {
-      // DataTransfer를 지원하지 않는 브라우저에서는 파일 선택 그대로 전송
+  function buildInquiryText() {
+    const name = inName.value.trim() || "(미입력)";
+    const memo = inMemo.value.trim() || "(실측 길이·증상 자유 입력)";
+    let txt =
+      `[여긔딱 무료출장·견적 신청]\n` +
+      `· 지역: ${selectedDist}\n` +
+      `· 공종: ${selectedCat.name}\n` +
+      `· 시기: ${inTiming.value}\n` +
+      `· 성함: ${name}\n` +
+      `· 내용: ${memo}`;
+    if (photoUrls.length > 0) {
+      txt += `\n· 현장 사진: ${photoUrls.length}장 선택함 (문자창에서 첨부)`;
     }
+    return txt;
   }
 
   function renderPhotoThumbs() {
     photoThumbs.innerHTML = "";
-    photoThumbs.classList.toggle("show", photoFiles.length > 0);
-    photoFiles.forEach((file, idx) => {
+    photoThumbs.classList.toggle("show", photoUrls.length > 0);
+    photoUrls.forEach((url, idx) => {
       const d = document.createElement("div");
       d.className = "thumb";
       const img = document.createElement("img");
-      img.src = photoUrls[idx];
+      img.src = url;
       img.alt = `첨부 사진 ${idx + 1}`;
       const x = document.createElement("button");
       x.type = "button";
       x.setAttribute("aria-label", `사진 ${idx + 1} 삭제`);
       x.textContent = "×";
       x.addEventListener("click", () => {
-        URL.revokeObjectURL(photoUrls[idx]);
-        photoFiles.splice(idx, 1);
+        URL.revokeObjectURL(url);
         photoUrls.splice(idx, 1);
-        syncPhotoInput();
         renderPhotoThumbs();
       });
       d.appendChild(img);
@@ -606,36 +577,34 @@
   btnPhoto.addEventListener("click", () => inPhotos.click());
   inPhotos.addEventListener("change", () => {
     const files = Array.from(inPhotos.files || []).filter(f => f.type.startsWith("image/"));
-    const room = MAX_PHOTOS - photoFiles.length;
-    files.slice(0, Math.max(room, 0)).forEach(f => {
-      photoFiles.push(f);
-      photoUrls.push(URL.createObjectURL(f));
-    });
-    syncPhotoInput();
+    inPhotos.value = "";
+    const room = MAX_PHOTOS - photoUrls.length;
+    files.slice(0, Math.max(room, 0)).forEach(f => photoUrls.push(URL.createObjectURL(f)));
     renderPhotoThumbs();
     if (files.length > room) {
       showToast(`사진은 최대 ${MAX_PHOTOS}장까지 첨부할 수 있어요.`, 3500);
     }
   });
 
-  quoteForm.addEventListener("submit", (e) => {
-    hDistrict.value = selectedDist;
-    hCategory.value = selectedCat.name;
-    hPrice.value = selectedCat.range;
-    if (!inPhone.value.trim()) {
-      e.preventDefault();
-      inPhone.focus();
-      showToast("연락처(휴대폰)를 입력해 주세요.", 3500);
-      return;
+  btnSms.addEventListener("click", async () => {
+    const txt = buildInquiryText();
+    try {
+      await navigator.clipboard.writeText(txt);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      document.body.removeChild(ta);
     }
-    btnSubmit.disabled = true;
-    btnSubmit.textContent = "접수 중입니다...";
+    const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? "&body=" : "?body=";
+    showToast("문자 앱을 열었어요! 내용 확인 후 전송 버튼을 눌러 주세요.", 6000);
+    window.location.href = `sms:${SMS_NUMBER}${sep}${encodeURIComponent(txt)}`;
   });
-
-  // 초기 숨은 필드값 세팅 (스크립트 오류 등으로 submit 핸들러를 못 타는 경우 대비)
-  hDistrict.value = selectedDist;
-  hCategory.value = selectedCat.name;
-  hPrice.value = selectedCat.range;
 
   function renderDistricts() {
     districtRow.innerHTML = "";
